@@ -1,0 +1,41 @@
+{
+  "schema": "ntx-pack-manifest/2",
+  "packId": "texas-freight",
+  "name": "Texas Freight (FHWA NHFN)",
+  "description": "Statewide FHWA / USDOT / BTS NTAD National Highway Freight Network corridors across Texas.",
+  "version": "2026.12.24",
+  "createdAt": "2026-12-25T04:33:40.468Z",
+  "region": "Texas (statewide)",
+  "counties": [
+    "ALL-TX-254"
+  ],
+  "bbox": [
+    -106.64,
+    25.89,
+    -93.7,
+    35.28
+  ],
+  "attribution": "FHWA / USDOT / BTS NTAD - NHFN (17 U.S.C. Sec. 101)",
+  "license": "Public domain (U.S. Government work)",
+  "layers": [
+    {
+      "id": "freight_routes",
+      "clearance": "cleared",
+      "file": "freight.geojson",
+      "source": "NTAD_National_Highway_Freight_Network/FeatureServer/0",
+      "featureCount": 206
+    }
+  ],
+  "files": [
+    {
+      "path": "freight.geojson",
+      "format": "geojson",
+      "layerId": "freight_routes",
+      "bytes": 96529,
+      "sha256": "76e71373dc2935eeb646659a732fade0c03f89e7a3dc43f7f85a4c8aa10dcd78",
+      "featureCount": 206,
+      "geometryType": "LineString"
+    }
+  ],
+  "packHash": "23c2c4306297611321242ea769c7a409f9cf7b6bf3695a600523d3f7e4144649"
+}

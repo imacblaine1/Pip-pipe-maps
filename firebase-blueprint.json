@@ -1,0 +1,343 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private Google-authenticated user profile header for pip pipe maps.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "FieldNoteDoc": {
+      "title": "FieldNoteDoc",
+      "description": "User-pinned map observation (overpass height, exit sign, intersection, hazard, EV sighting, or general note).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["general", "overpass_height", "exit_sign", "intersection", "ev_sighting", "hazard"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "body": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "clearanceHeight": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "signCode": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "lng": {
+          "type": "number"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "category", "title", "body", "lng", "lat", "createdAt", "updatedAt"]
+    },
+    "RouteOverlayDoc": {
+      "title": "RouteOverlayDoc",
+      "description": "User-sketched manual route overlay waypoints saved to a user's private cloud library.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "waypoints": {
+          "type": "array"
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "name", "notes", "waypoints", "visible", "createdAt", "updatedAt"]
+    },
+    "EvStatsDoc": {
+      "title": "EvStatsDoc",
+      "description": "Owner's EV clicker counters synced between devices.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sessionCount": {
+          "type": "number"
+        },
+        "totalCount": {
+          "type": "number"
+        },
+        "lastDayKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "lastDayCount": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "sessionCount", "totalCount", "lastDayKey", "lastDayCount", "updatedAt"]
+    },
+    "BookmarkDoc": {
+      "title": "BookmarkDoc",
+      "description": "Owner-only long-term saved bookmark for counties, airports, harbors, docks, radius spots, or coordinates.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["county", "point", "airport", "harbor", "dock", "radius", "other"]
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "geoid": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "zoom": {
+          "type": "number"
+        },
+        "radiusMiles": {
+          "type": "number"
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "tag": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "label", "kind", "lat", "lng", "createdAt", "updatedAt"]
+    },
+    "UserSettingsDoc": {
+      "title": "UserSettingsDoc",
+      "description": "Owner-only synced map controls and display accessibility preferences.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "rotationLocked": {
+          "type": "boolean"
+        },
+        "unit": {
+          "type": "string",
+          "enum": ["mi", "km"]
+        },
+        "crosshairEnabled": {
+          "type": "boolean"
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark", "low_hue"]
+        },
+        "visionMode": {
+          "type": "string",
+          "enum": ["dull", "balanced", "bright"]
+        },
+        "colorblindMode": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "highContrastStrokes": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "rotationLocked", "unit", "crosshairEnabled", "updatedAt"]
+    },
+    "FeedbackDoc": {
+      "title": "FeedbackDoc",
+      "description": "User feedback submission linked to the app maintainer email hook (ianmcculloch1994@gmail.com).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["bug", "suggestion", "data_issue", "question", "other"]
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "contactEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "recipientEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "reviewed", "resolved"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "category", "subject", "message", "recipientEmail", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user account header readable and writable only by the owning verified Google user."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/FieldNoteDoc" },
+      "description": "Owner-only pinned map notes."
+    },
+    "/users/{userId}/routes/{routeId}": {
+      "schema": { "$ref": "#/entities/RouteOverlayDoc" },
+      "description": "Owner-only manual route overlays."
+    },
+    "/users/{userId}/stats/ev": {
+      "schema": { "$ref": "#/entities/EvStatsDoc" },
+      "description": "Owner-only EV clicker summary document."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/BookmarkDoc" },
+      "description": "Owner-only long-term saved bookmarks."
+    },
+    "/users/{userId}/stats/settings": {
+      "schema": { "$ref": "#/entities/UserSettingsDoc" },
+      "description": "Owner-only synced map controls and display preferences."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/FeedbackDoc" },
+      "description": "Feedback submissions readable by the submitter or verified maintainer (ianmcculloch1994@gmail.com)."
+    }
+  }
+}

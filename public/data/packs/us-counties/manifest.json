@@ -1,0 +1,41 @@
+{
+  "schema": "ntx-pack-manifest/2",
+  "packId": "us-counties",
+  "name": "U.S. Counties (nationwide)",
+  "description": "All U.S. counties and equivalents (50 states + DC) from U.S. Census Bureau TIGER/Line.",
+  "version": "2026.12.24",
+  "createdAt": "2026-12-25T04:46:46.765Z",
+  "region": "United States (50 states + DC)",
+  "counties": [
+    "ALL-US"
+  ],
+  "bbox": [
+    -179.15,
+    18.91,
+    -66.95,
+    71.39
+  ],
+  "attribution": "U.S. Census Bureau, TIGER/Line (via TIGERweb REST services) - Public domain",
+  "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+  "layers": [
+    {
+      "id": "county_lines",
+      "clearance": "cleared",
+      "file": "counties.geojson",
+      "source": "TIGERweb State_County/MapServer/1",
+      "featureCount": 3144
+    }
+  ],
+  "files": [
+    {
+      "path": "counties.geojson",
+      "format": "geojson",
+      "layerId": "county_lines",
+      "bytes": 1674611,
+      "sha256": "7d375019f2f080d4c00978c24256fd7f34b21c368d70251d08561270fbab6b05",
+      "featureCount": 3144,
+      "geometryType": "Polygon"
+    }
+  ],
+  "packHash": "7619453c7446e3756b28815cf50e2965360c847b4843a7a115114dfcd9df7dbf"
+}

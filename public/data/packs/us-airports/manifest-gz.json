@@ -1,0 +1,41 @@
+{
+  "schema": "ntx-pack-manifest/2",
+  "packId": "us-airports-gz",
+  "name": "U.S. Airports & Private Airfields (.gz)",
+  "description": "Gzip-compressed nationwide operational public & private airports, seaplane bases, gliderports, and STOLports from FAA/USDOT BTS NTAD (public domain).",
+  "version": "2026.12.25",
+  "createdAt": "2026-12-25T15:43:36.627Z",
+  "region": "United States (50 states + territories)",
+  "counties": [
+    "ALL-US"
+  ],
+  "bbox": [
+    -177.38,
+    -14.33,
+    174.11,
+    76.53
+  ],
+  "attribution": "FAA / USDOT / BTS NTAD - Aviation Facilities (17 U.S.C. 101) - Public domain",
+  "license": "Public domain (U.S. Government work, 17 U.S.C. 101)",
+  "layers": [
+    {
+      "id": "airports",
+      "clearance": "cleared",
+      "file": "airports.geojson.gz",
+      "source": "NTAD_Aviation_Facilities/FeatureServer/0",
+      "featureCount": 13339
+    }
+  ],
+  "files": [
+    {
+      "path": "airports.geojson.gz",
+      "format": "geojson.gz",
+      "layerId": "airports",
+      "bytes": 501353,
+      "sha256": "86a9f209bff9ddbe23a938b8ab32df23ad2c4cc7292e6a01a64fef4d5264c0c4",
+      "featureCount": 13339,
+      "geometryType": "Point"
+    }
+  ],
+  "packHash": "4e9ce1d800dfc93004de44e3e00d30d5fa5a726f92e95fd20552578c025f85a2"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "pip pipe maps",
+  "description": "Offline-first U.S. infrastructure layer viewer covering 3,144 counties, railroads, freight corridors, airports, harbors, and shipping docks using verified public-domain data.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

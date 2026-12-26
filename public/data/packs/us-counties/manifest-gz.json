@@ -1,0 +1,42 @@
+{
+  "schema": "ntx-pack-manifest/2",
+  "packId": "us-counties-gz",
+  "name": "U.S. Counties (.gz compressed)",
+  "description": "All U.S. counties and equivalents (50 states + DC) from U.S. Census Bureau TIGER/Line.",
+  "version": "2026.12.24",
+  "createdAt": "2026-12-25T04:46:46.765Z",
+  "region": "United States (50 states + DC)",
+  "counties": [
+    "ALL-US"
+  ],
+  "bbox": [
+    -179.15,
+    18.91,
+    -66.95,
+    71.39
+  ],
+  "attribution": "U.S. Census Bureau, TIGER/Line (via TIGERweb REST services) - Public domain",
+  "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+  "layers": [
+    {
+      "id": "county_lines",
+      "clearance": "cleared",
+      "file": "counties.geojson.gz",
+      "source": "TIGERweb State_County/MapServer/1",
+      "featureCount": 3144
+    }
+  ],
+  "files": [
+    {
+      "path": "counties.geojson.gz",
+      "format": "geojson.gz",
+      "layerId": "county_lines",
+      "bytes": 427582,
+      "uncompressedBytes": 1674611,
+      "sha256": "94c850e71e2c551caead6cfe721569cc0d25f8a3fd782651ab11d4722b535c43",
+      "featureCount": 3144,
+      "geometryType": "Polygon"
+    }
+  ],
+  "packHash": "20f6f22026aa74fc8a9d4b96ba409d29ad06bc47aa6c26f0a953096af0c2a2d6"
+}

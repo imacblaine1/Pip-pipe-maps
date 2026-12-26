@@ -1,0 +1,59 @@
+{
+  "schema": "ntx-pack-manifest/2",
+  "packId": "core-ntx",
+  "name": "North Texas Core Pack",
+  "description": "U.S. Census TIGERweb county boundaries and rail corridors for Collin, Dallas, and Tarrant counties.",
+  "version": "0.4.2",
+  "createdAt": "2026-12-18T00:00:00Z",
+  "region": "North Texas (Collin, Dallas, Tarrant)",
+  "counties": [
+    "48085",
+    "48113",
+    "48439"
+  ],
+  "bbox": [
+    -97.55058,
+    32.54521,
+    -96.29506,
+    33.4055
+  ],
+  "attribution": "U.S. Census Bureau, TIGER/Line (via TIGERweb REST services)",
+  "license": "Public Domain (U.S. Government Work)",
+  "layers": [
+    {
+      "id": "county_lines",
+      "clearance": "cleared",
+      "file": "counties.geojson",
+      "source": "U.S. Census TIGERweb State_County/MapServer/1",
+      "featureCount": 3
+    },
+    {
+      "id": "train_tracks",
+      "clearance": "cleared",
+      "file": "rails.geojson",
+      "source": "U.S. Census TIGERweb Transportation/MapServer/9",
+      "featureCount": 652
+    }
+  ],
+  "files": [
+    {
+      "path": "counties.geojson",
+      "format": "geojson",
+      "layerId": "county_lines",
+      "bytes": 97010,
+      "sha256": "b7c367286ff2a4a1395642a657d383243f0972389d53dfe1ad282e84810c212d",
+      "featureCount": 3,
+      "geometryType": "Polygon"
+    },
+    {
+      "path": "rails.geojson",
+      "format": "geojson",
+      "layerId": "train_tracks",
+      "bytes": 460247,
+      "sha256": "bc849a6654005d6a09194a559721868db921ad9315be0a46ff3eafb2c7c7a6ac",
+      "featureCount": 652,
+      "geometryType": "LineString"
+    }
+  ],
+  "packHash": "276fdf7faafa371506370fa8380155235f1f298a159f8483a7da3f0764dfd5d2"
+}

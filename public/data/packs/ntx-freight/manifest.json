@@ -1,0 +1,43 @@
+{
+  "schema": "ntx-pack-manifest/2",
+  "packId": "ntx-freight",
+  "name": "North Texas Freight Network (FHWA)",
+  "description": "Federal Highway Administration National Highway Freight Network (NHFN) corridors intersecting Collin, Dallas, and Tarrant counties.",
+  "version": "2023.02.08",
+  "createdAt": "2026-12-18T00:00:00Z",
+  "region": "North Texas (Collin, Dallas, Tarrant)",
+  "counties": [
+    "48085",
+    "48113",
+    "48439"
+  ],
+  "bbox": [
+    -97.55058,
+    32.54521,
+    -96.29506,
+    33.4055
+  ],
+  "attribution": "FHWA / USDOT / BTS NTAD — NHFN Version 2023.02.08. The NHFN Version 2023.02.08 database, or any portion thereof, can be freely distributed as long as this metadata entry is included with each distribution. The original metadata entry cannot be modified or deleted from any data transfer. This NTAD dataset is a work of the United States government as defined in 17 U.S.C. § 101 and as such are not protected by any U.S. copyrights. This work is available for unrestricted public use.",
+  "license": "Public Domain (U.S. Government Work, 17 U.S.C. § 101)",
+  "layers": [
+    {
+      "id": "freight_routes",
+      "clearance": "cleared",
+      "file": "freight.geojson",
+      "source": "USDOT/BTS NTAD_National_Highway_Freight_Network/FeatureServer/0",
+      "featureCount": 33
+    }
+  ],
+  "files": [
+    {
+      "path": "freight.geojson",
+      "format": "geojson",
+      "layerId": "freight_routes",
+      "bytes": 237117,
+      "sha256": "8bd25e6b4ea89af02a4af89d8cba71ea8f590ab5cd60193a01ea37d42cb14800",
+      "featureCount": 33,
+      "geometryType": "LineString"
+    }
+  ],
+  "packHash": "df4d47ceecd392073197dab922932668ec9ebed10044e3de1747d62d7e28c4f1"
+}

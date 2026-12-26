@@ -1,0 +1,59 @@
+{
+  "schema": "ntx-pack-manifest/2",
+  "packId": "texas-core-gz",
+  "name": "Texas Core (.gz compressed)",
+  "description": "Statewide U.S. Census TIGER/Line county boundaries and railroad corridors for Texas.",
+  "version": "2026.12.19",
+  "createdAt": "2026-12-19T22:09:01.322Z",
+  "region": "Texas (all 254 counties)",
+  "counties": [
+    "ALL-TX-254"
+  ],
+  "bbox": [
+    -106.7,
+    25.8,
+    -93.5,
+    36.5
+  ],
+  "attribution": "U.S. Census Bureau, TIGER/Line (via TIGERweb REST services) - Public domain",
+  "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+  "layers": [
+    {
+      "id": "county_lines",
+      "clearance": "cleared",
+      "file": "counties.geojson.gz",
+      "source": "TIGERweb State_County/MapServer/1",
+      "featureCount": 254
+    },
+    {
+      "id": "train_tracks",
+      "clearance": "cleared",
+      "file": "rails.geojson.gz",
+      "source": "TIGERweb Transportation/MapServer/9",
+      "featureCount": 9530
+    }
+  ],
+  "files": [
+    {
+      "path": "counties.geojson.gz",
+      "format": "geojson.gz",
+      "layerId": "county_lines",
+      "bytes": 113672,
+      "uncompressedBytes": 410712,
+      "sha256": "cfb2a7d96306df18b39cc936264001db2d0cb5cb3e29e250bf815c3b1fdd1a73",
+      "featureCount": 254,
+      "geometryType": "Polygon"
+    },
+    {
+      "path": "rails.geojson.gz",
+      "format": "geojson.gz",
+      "layerId": "train_tracks",
+      "bytes": 193124,
+      "uncompressedBytes": 2184456,
+      "sha256": "56fee16880f837846439b2f5d2fb00d3839606522a763f131baa1892d3edaf09",
+      "featureCount": 9530,
+      "geometryType": "LineString"
+    }
+  ],
+  "packHash": "4c82dbd56d8f85d59783195a67575af093a7ca44fd3921d256e524f41a5c8d4a"
+}

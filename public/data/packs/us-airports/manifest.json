@@ -1,0 +1,41 @@
+{
+  "schema": "ntx-pack-manifest/2",
+  "packId": "us-airports",
+  "name": "U.S. Airports & Private Airfields (FAA/BTS)",
+  "description": "Nationwide operational public & private airports, seaplane bases, gliderports, and STOLports from FAA/USDOT BTS NTAD (public domain). Includes transient hangar storage flag.",
+  "version": "2026.12.25",
+  "createdAt": "2026-12-25T15:43:36.627Z",
+  "region": "United States (50 states + territories)",
+  "counties": [
+    "ALL-US"
+  ],
+  "bbox": [
+    -177.38,
+    -14.33,
+    174.11,
+    76.53
+  ],
+  "attribution": "FAA / USDOT / BTS NTAD - Aviation Facilities (17 U.S.C. 101) - Public domain",
+  "license": "Public domain (U.S. Government work, 17 U.S.C. 101)",
+  "layers": [
+    {
+      "id": "airports",
+      "clearance": "cleared",
+      "file": "airports.geojson",
+      "source": "NTAD_Aviation_Facilities/FeatureServer/0",
+      "featureCount": 13339
+    }
+  ],
+  "files": [
+    {
+      "path": "airports.geojson",
+      "format": "geojson",
+      "layerId": "airports",
+      "bytes": 3579268,
+      "sha256": "2ed02d986a102ae5d18600d9a95d89817c09c754d943eb078f58000fb380c7f7",
+      "featureCount": 13339,
+      "geometryType": "Point"
+    }
+  ],
+  "packHash": "0e701a2c45a2065d3e25d119a4ba8d2dc1de8c9d9842e4f44e68f41935ae1605"
+}

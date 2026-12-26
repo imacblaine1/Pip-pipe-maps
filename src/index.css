@@ -1,0 +1,260 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #f4f3ef;
+    color: #1a2026;
+  }
+
+  html[data-theme="dark"],
+  html[data-theme="dark"] body,
+  html[data-theme="dark"] #root {
+    background-color: #0f141a;
+    color: #e6edf3;
+  }
+
+  /* Crisp visible focus rings for keyboard / Switch Access on mobile */
+  :focus-visible {
+    outline: 2px solid #1f4e5f;
+    outline-offset: 2px;
+  }
+
+  html[data-theme="dark"] :focus-visible {
+    outline-color: #6ec1db;
+  }
+}
+
+/* High-contrast Night / Dark Mode surface overrides for existing Tailwind classes */
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-white\/95 {
+  background-color: #161d26 !important;
+}
+
+html[data-theme="dark"] .bg-\[\#fbfaf7\],
+html[data-theme="dark"] .bg-\[\#faf9f6\] {
+  background-color: #121820 !important;
+}
+
+html[data-theme="dark"] .bg-\[\#f4f3ef\],
+html[data-theme="dark"] .bg-\[\#f4f3ef\]\/92 {
+  background-color: #0f141a !important;
+}
+
+html[data-theme="dark"] .bg-\[\#eceae3\],
+html[data-theme="dark"] .bg-\[\#f0eee8\] {
+  background-color: #1f2935 !important;
+}
+
+html[data-theme="dark"] .bg-\[\#eef4f6\],
+html[data-theme="dark"] .bg-\[\#eef4f6\]\/60 {
+  background-color: #172b38 !important;
+}
+
+html[data-theme="dark"] .bg-\[\#fdf3f0\] {
+  background-color: #2f1a18 !important;
+}
+
+html[data-theme="dark"] .text-\[\#1a2026\] {
+  color: #edf2f7 !important;
+}
+
+html[data-theme="dark"] .text-\[\#39444f\] {
+  color: #cfd8e3 !important;
+}
+
+html[data-theme="dark"] .text-\[\#525c66\] {
+  color: #9aa7b4 !important;
+}
+
+html[data-theme="dark"] .text-\[\#1f4e5f\],
+html[data-theme="dark"] .text-\[\#173c4a\] {
+  color: #79cce6 !important;
+}
+
+html[data-theme="dark"] .text-\[\#6f2916\] {
+  color: #ff9c8a !important;
+}
+
+html[data-theme="dark"] .border-\[\#d4d1c9\],
+html[data-theme="dark"] .border-\[\#c8c5bc\],
+html[data-theme="dark"] .border-\[\#e4e1d9\],
+html[data-theme="dark"] .border-\[\#eceae3\],
+html[data-theme="dark"] .border-\[\#f0eee8\] {
+  border-color: #2a3542 !important;
+}
+
+html[data-theme="dark"] .divide-\[\#eceae3\] > :not(:first-child),
+html[data-theme="dark"] .divide-\[\#f0eee8\] > :not(:first-child) {
+  border-color: #25303d !important;
+}
+
+html[data-theme="dark"] .hover\:bg-\[\#f4f3ef\]:hover,
+html[data-theme="dark"] .hover\:bg-\[\#f0eee8\]:hover,
+html[data-theme="dark"] .hover\:bg-\[\#eceae3\]:hover {
+  background-color: #202a36 !important;
+}
+
+/* Low-hue muted mode: calm low-saturation palette for reduced eye strain */
+html[data-theme="low_hue"],
+html[data-theme="low_hue"] body,
+html[data-theme="low_hue"] #root {
+  background-color: #e9e9e6;
+  color: #2c3035;
+}
+
+html[data-theme="low_hue"] .bg-white,
+html[data-theme="low_hue"] .bg-white\/95 {
+  background-color: #f3f3f1 !important;
+}
+
+html[data-theme="low_hue"] .bg-\[\#fbfaf7\],
+html[data-theme="low_hue"] .bg-\[\#faf9f6\] {
+  background-color: #ededeb !important;
+}
+
+html[data-theme="low_hue"] .bg-\[\#f4f3ef\],
+html[data-theme="low_hue"] .bg-\[\#f4f3ef\]\/92 {
+  background-color: #e9e9e6 !important;
+}
+
+html[data-theme="low_hue"] .bg-\[\#eef4f6\],
+html[data-theme="low_hue"] .bg-\[\#eef4f6\]\/60 {
+  background-color: #e2e4e4 !important;
+}
+
+html[data-theme="low_hue"] .bg-\[\#1f4e5f\] {
+  background-color: #4a4f54 !important;
+}
+
+html[data-theme="low_hue"] .hover\:bg-\[\#173c4a\]:hover {
+  background-color: #3a3f44 !important;
+}
+
+html[data-theme="low_hue"] .border-\[\#1f4e5f\] {
+  border-color: #4a4f54 !important;
+}
+
+html[data-theme="low_hue"] .text-\[\#1f4e5f\],
+html[data-theme="low_hue"] .text-\[\#173c4a\] {
+  color: #3f444a !important;
+}
+
+html[data-theme="low_hue"] .text-\[\#6f2916\] {
+  color: #544d4a !important;
+}
+
+html[data-theme="low_hue"] .bg-\[\#fdf3f0\] {
+  background-color: #e8e5e3 !important;
+}
+
+html[data-theme="low_hue"] .maplibregl-canvas {
+  filter: saturate(0.24) contrast(0.95);
+}
+
+/* Vision mode: Dull (soft, glare-free) vs Bright (vivid sunlight clarity) */
+html[data-vision="dull"] .maplibregl-canvas {
+  filter: saturate(0.56) brightness(0.94) contrast(0.93);
+}
+
+html[data-vision="bright"] .maplibregl-canvas {
+  filter: saturate(1.3) contrast(1.13) brightness(1.04);
+}
+
+html[data-theme="low_hue"][data-vision="dull"] .maplibregl-canvas {
+  filter: saturate(0.18) brightness(0.93) contrast(0.92);
+}
+
+html[data-theme="low_hue"][data-vision="bright"] .maplibregl-canvas {
+  filter: saturate(0.35) brightness(1.04) contrast(1.1);
+}
+
+html[data-theme="low_hue"] :focus-visible {
+  outline-color: #4a4f54;
+}
+
+/* Colorblind-mode primary UI accent tuning */
+html[data-colorblind="deuteranopia"] :focus-visible,
+html[data-colorblind="protanopia"] :focus-visible {
+  outline-color: #0072b2;
+}
+
+html[data-colorblind="tritanopia"] :focus-visible {
+  outline-color: #009e73;
+}
+
+html[data-colorblind="achromatopsia"] :focus-visible {
+  outline-color: #111417;
+}
+
+/* Keep MapLibre attribution legible and styled to match the drafting palette */
+.maplibregl-ctrl-attrib {
+  font-family: var(--font-sans) !important;
+  font-size: 11px !important;
+  line-height: 1.35 !important;
+  color: #39444f !important;
+  background-color: rgba(244, 243, 239, 0.9) !important;
+  border: 1px solid rgba(26, 32, 38, 0.14) !important;
+  border-radius: 6px !important;
+  padding: 2px 8px !important;
+  margin: 0 8px 8px 0 !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .maplibregl-ctrl-attrib {
+  color: #cfd8e3 !important;
+  background-color: rgba(15, 20, 26, 0.88) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.maplibregl-ctrl-attrib.maplibregl-compact {
+  min-height: 28px;
+}
+
+.maplibregl-ctrl-group {
+  background: #ffffff !important;
+  border: 1px solid #d4d1c9 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 1px 3px rgba(24, 34, 43, 0.08) !important;
+  overflow: hidden;
+}
+
+.maplibregl-ctrl-group button {
+  width: 40px !important;
+  height: 40px !important;
+  border-bottom-color: #e4e1d9 !important;
+}
+
+.maplibregl-ctrl-group button:focus-visible {
+  outline: 2px solid #1f4e5f !important;
+  outline-offset: -2px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

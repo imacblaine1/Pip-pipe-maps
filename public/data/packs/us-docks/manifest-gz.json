@@ -1,0 +1,41 @@
+{
+  "schema": "ntx-pack-manifest/2",
+  "packId": "us-docks-gz",
+  "name": "U.S. Shipping Docks & Terminals (.gz)",
+  "description": "Gzip-compressed nationwide operational docks, anchorages, fleeting areas, marinas, and cargo terminals from USACE Navigation Data Center (public domain).",
+  "version": "2026.12.25",
+  "createdAt": "2026-12-25T15:47:25.865Z",
+  "region": "United States (coastal, Great Lakes & inland waterways)",
+  "counties": [
+    "ALL-US"
+  ],
+  "bbox": [
+    -177.39,
+    -14.27,
+    178.87,
+    71.29
+  ],
+  "attribution": "U.S. Army Corps of Engineers (USACE) Navigation Data Center - Navigation Facilities / Docks (17 U.S.C. 105) - Public domain",
+  "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+  "layers": [
+    {
+      "id": "shipping_docks",
+      "clearance": "cleared",
+      "file": "docks.geojson.gz",
+      "source": "USACE Docks/FeatureServer/0",
+      "featureCount": 9962
+    }
+  ],
+  "files": [
+    {
+      "path": "docks.geojson.gz",
+      "format": "geojson.gz",
+      "layerId": "shipping_docks",
+      "bytes": 977940,
+      "sha256": "cd524322cac00270e74880ae95433180eee40d811001981886ee813b9e56ad19",
+      "featureCount": 9962,
+      "geometryType": "Point"
+    }
+  ],
+  "packHash": "0f71425eafa240dc9f5cee87a1205364c74f39a1947ef27abfb0b02fc8109116"
+}

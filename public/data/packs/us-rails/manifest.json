@@ -1,0 +1,41 @@
+{
+  "schema": "ntx-pack-manifest/2",
+  "packId": "us-rails",
+  "name": "U.S. Mainline Railroads (49 states + DC)",
+  "description": "Nationwide U.S. mainline railroad corridors (>=3 mi segments) from USDOT / BTS / FRA North American Rail Network Lines (public domain).",
+  "version": "2026.12.25",
+  "createdAt": "2026-12-25T15:13:00.300Z",
+  "region": "United States (49 states + DC)",
+  "counties": [
+    "ALL-US"
+  ],
+  "bbox": [
+    -150.12,
+    25.47,
+    -67.44,
+    64.92
+  ],
+  "attribution": "USDOT / BTS / FRA NTAD - North American Rail Network Lines (49 states + DC) - Public domain",
+  "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+  "layers": [
+    {
+      "id": "train_tracks",
+      "clearance": "cleared",
+      "file": "rails.geojson",
+      "source": "NTAD_North_American_Rail_Network_Lines/FeatureServer/0",
+      "featureCount": 14848
+    }
+  ],
+  "files": [
+    {
+      "path": "rails.geojson",
+      "format": "geojson",
+      "layerId": "train_tracks",
+      "bytes": 3380400,
+      "sha256": "bf5ed21d184843c3ed5f9e66ac8077f64de21531821bba5f9818fa02862a1ab1",
+      "featureCount": 14848,
+      "geometryType": "LineString"
+    }
+  ],
+  "packHash": "fb9c7afd1c4b46c0e4e8c782a9f14f0dceeff105304cb4c58decb0bc05176f03"
+}

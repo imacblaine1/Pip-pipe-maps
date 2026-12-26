@@ -1,0 +1,41 @@
+{
+  "schema": "ntx-pack-manifest/2",
+  "packId": "us-freight-gz",
+  "name": "U.S. Freight Routes (NHFN, .gz)",
+  "description": "Complete nationwide U.S. DOT / FHWA National Highway Freight Network corridors (50 states + DC + Puerto Rico, public domain).",
+  "version": "2026.12.24",
+  "createdAt": "2026-12-25T05:00:48.749Z",
+  "region": "United States (50 states + DC + PR)",
+  "counties": [
+    "ALL-US"
+  ],
+  "bbox": [
+    -159.4,
+    17.97,
+    -65.63,
+    64.86
+  ],
+  "attribution": "FHWA / USDOT / BTS NTAD - NHFN 2023.02.08 (all 50 states + DC + PR) - Public domain",
+  "license": "Public domain (U.S. Government work, 17 U.S.C. 105)",
+  "layers": [
+    {
+      "id": "freight_routes",
+      "clearance": "cleared",
+      "file": "freight.geojson.gz",
+      "source": "NTAD_National_Highway_Freight_Network/FeatureServer/0",
+      "featureCount": 12989
+    }
+  ],
+  "files": [
+    {
+      "path": "freight.geojson.gz",
+      "format": "geojson.gz",
+      "layerId": "freight_routes",
+      "bytes": 281163,
+      "sha256": "99c580e9c55bec9ca185ad5c7f637d52ce2ca30ce0e4392daa76c945a9cfc71c",
+      "featureCount": 12989,
+      "geometryType": "LineString"
+    }
+  ],
+  "packHash": "958b927e17fcfb04446401d37fc7146f9835e8210dce21c0d7d4a7f7c747bd5d"
+}
